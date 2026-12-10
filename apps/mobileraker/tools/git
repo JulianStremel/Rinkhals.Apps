@@ -1,0 +1,16 @@
+#!/bin/sh
+# Stand-in for git, as there is none on the printer. The Mobileraker companion
+# only calls "git describe" to report its version: answer with the version that
+# get-mobileraker.sh recorded. Everything else fails, like a missing git would.
+
+VERSION_FILE=$(dirname "$(realpath "$0")")/../mobileraker.version
+
+for ARG in "$@"; do
+    if [ "$ARG" = "describe" ] && [ -f "$VERSION_FILE" ]; then
+        cat "$VERSION_FILE"
+        exit 0
+    fi
+done
+
+echo "git is not available on this system" >&2
+exit 1

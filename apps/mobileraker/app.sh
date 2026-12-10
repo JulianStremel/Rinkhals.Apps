@@ -20,6 +20,10 @@ prepare() {
     cd $APP_ROOT
     python -m venv --without-pip .
     . bin/activate
+
+    # The companion reads its version from "git describe", git is not on the printer
+    chmod +x $APP_ROOT/tools/git
+    export PATH=$APP_ROOT/tools:$PATH
 }
 
 status() {

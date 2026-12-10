@@ -8,6 +8,8 @@ Push notifications for [Mobileraker](https://github.com/Clon1998/mobileraker) th
   (`/useremain/home/rinkhals/printer_data/config/mobileraker.conf`), editable from Mainsail / Fluidd.
   Restart the app after changing it
 - Logs are written to `/useremain/rinkhals/logs/app-mobileraker.log`
+- There is no git on the printer: `get-mobileraker.sh` records what `git describe` says in
+  `mobileraker.version`, and `tools/git` hands it to the companion, which reports its version that way
 
 ## To download the companion
 
