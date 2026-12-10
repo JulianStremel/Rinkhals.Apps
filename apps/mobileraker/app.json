@@ -1,0 +1,15 @@
+{
+    "$version": "1",
+
+    "name": "Mobileraker companion",
+    "description": "Companion for the Mobileraker mobile application: push notifications for print progress, state changes, filament runout and custom notifications. Settings are in mobileraker.conf, next to the printer config (editable from Mainsail / Fluidd). Webcam snapshots are sent as delivered by the camera, without rotation. By Clon1998.",
+    "version": "1.0.0",
+
+    "track": [
+        { "repo": "JulianStremel/mobileraker_companion", "branch": "main", "pin": "MOBILERAKER_VERSION" }
+    ],
+
+    "requirements": {
+        "memory": 20
+    }
+}
