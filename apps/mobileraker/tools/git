@@ -1,0 +1,32 @@
+#!/bin/sh
+# Stand-in for git for the Mobileraker companion, which only calls
+# "git describe" to report its version. The app is shipped without git
+# metadata, so "git describe" is answered with the version recorded by
+# get-mobileraker.sh. A real git would fail there, or worse, describe some
+# other repository the app folder happens to be in. Every other call goes to
+# a real git if one is installed.
+
+TOOLS_DIR=$(dirname "$(realpath "$0")")
+VERSION_FILE=$TOOLS_DIR/../mobileraker.version
+
+for ARG in "$@"; do
+    if [ "$ARG" = "describe" ] && [ -f "$VERSION_FILE" ]; then
+        cat "$VERSION_FILE"
+        exit 0
+    fi
+done
+
+# Look for a real git in PATH, skipping this stand-in
+IFS=:
+for DIR in $PATH; do
+    [ -n "$DIR" ] || continue
+    [ "$(realpath "$DIR" 2> /dev/null)" = "$TOOLS_DIR" ] && continue
+    if [ -x "$DIR/git" ]; then
+        unset IFS
+        exec "$DIR/git" "$@"
+    fi
+done
+unset IFS
+
+echo "git: not found" >&2
+exit 127
