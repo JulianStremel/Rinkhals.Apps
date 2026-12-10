@@ -5,6 +5,12 @@ on:
     tags:
       - '*'
   
+# Image the SWU packages are built in. Forks can not pull the community image,
+# they can set the BUILD_IMAGE repository variable to a public one instead,
+# e.g. ghcr.io/jbatonnet/rinkhals/build
+env:
+  BUILD_IMAGE: ${{ vars.BUILD_IMAGE || 'ghcr.io/rinkhals-community/rinkhals/build' }}
+
 jobs:
   build:
 
@@ -21,7 +27,7 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     - run: |
-        docker run --rm -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-all-swus.sh && /build/build-all-swus.sh"
+        docker run --rm -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-all-swus.sh && /build/build-all-swus.sh"
 
     - name: Create release
       env:

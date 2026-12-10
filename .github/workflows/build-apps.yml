@@ -3,6 +3,12 @@ name: Build apps
 on:
   workflow_dispatch:
 
+# Image the SWU packages are built in. Forks can not pull the community image,
+# they can set the BUILD_IMAGE repository variable to a public one instead,
+# e.g. ghcr.io/jbatonnet/rinkhals/build
+env:
+  BUILD_IMAGE: ${{ vars.BUILD_IMAGE || 'ghcr.io/rinkhals-community/rinkhals/build' }}
+
 jobs:
 
   build-octoapp:
@@ -16,9 +22,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoapp /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-octoapp.swu
@@ -36,9 +42,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/octoeverywhere /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-octoeverywhere.swu
@@ -56,9 +62,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/mobileraker /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-mobileraker.swu
@@ -76,9 +82,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/cloudflare-tunnel /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-cloudflare-tunnel.swu
@@ -96,9 +102,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/tailscale /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-tailscale.swu
@@ -116,9 +122,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-k2p-k3.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-ks1.swu"
-          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps ghcr.io/rinkhals-community/rinkhals/build /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-k3m.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-k2p-k3.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="KS1" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-ks1.swu"
+          docker run --rm -e KOBRA_MODEL_CODE="K3M" -v ${{ github.workspace }}/build:/build -v ${{ github.workspace }}/apps:/apps $BUILD_IMAGE /bin/bash -c "chmod +x /build/build-swu.sh && /build/build-swu.sh /apps/discovery-helper /build/dist/update-k3m.swu"
       - uses: actions/upload-artifact@v4
         with:
           name: app-discovery-helper.swu
