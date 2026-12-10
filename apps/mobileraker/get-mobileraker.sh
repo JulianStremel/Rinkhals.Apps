@@ -1,8 +1,7 @@
 #!/bin/sh
 
-# From a Windows machine:
-#   <cd to this git repo root>
-#   docker run --rm -it -v .\apps:/apps ghcr.io/rinkhals-community/rinkhals/build /apps/mobileraker/get-mobileraker.sh
+# Runs in the Rinkhals build image, as the auto-bump workflow does, see README.md:
+#   docker run --rm -v ./apps:/apps ghcr.io/rinkhals-community/rinkhals/build sh /apps/mobileraker/get-mobileraker.sh
 
 set -e
 
