@@ -1,15 +1,13 @@
 ## Mobileraker companion
 
 Push notifications for [Mobileraker](https://github.com/Clon1998/mobileraker) through the
-[Mobileraker companion](https://github.com/Clon1998/mobileraker_companion).
+[Mobileraker companion](https://github.com/Clon1998/mobileraker_companion), unmodified.
 
 - Needs a Klipper / Moonraker setup reachable on `127.0.0.1:7125` (Rinkhals' Moonraker)
 - The configuration is created on first start in `printer_data/config/mobileraker.conf`
   (`/useremain/home/rinkhals/printer_data/config/mobileraker.conf`), editable from Mainsail / Fluidd.
   Restart the app after changing it
 - Logs are written to `/useremain/rinkhals/logs/app-mobileraker.log`
-- Pillow is not shipped (it needs a native build for the printer). Webcam snapshots are sent
-  as delivered by the camera, rotation / flip settings are ignored
 
 ## To download the companion
 
@@ -19,8 +17,11 @@ docker run --rm -it -v .\apps:/apps ghcr.io/rinkhals-community/rinkhals/build /a
 
 ## To cache packages
 
+Pillow needs a native build for the printer, so packages are installed from the armv7 / uclibc image:
+
 ```
-docker run --rm -it -v .\apps:/apps ghcr.io/rinkhals-community/rinkhals/build /apps/mobileraker/get-packages.sh
+docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+docker run --platform=linux/arm/v7 --rm -it -v .\build\cache\pip:/root/.cache/pip -v .\build:/build -v .\apps:/apps ghcr.io/rinkhals-community/armv7-uclibc /apps/mobileraker/get-packages.sh
 ```
 
 ## Debugging

@@ -2,18 +2,8 @@ from io import BytesIO
 import logging
 from typing import Optional, Union
 
+from PIL import Image, ImageOps
 import requests
-
-# Pillow is optional: some targets (e.g. Rinkhals on Anycubic printers) can not easily
-# ship a compiled Pillow. Without it, snapshots are forwarded as delivered by the webcam,
-# without resizing, rotation or flipping.
-try:
-    from PIL import Image, ImageOps
-    PIL_AVAILABLE = True
-except ImportError:  # pragma: no cover - depends on the environment
-    Image = None  # type: ignore
-    ImageOps = None  # type: ignore
-    PIL_AVAILABLE = False
 
 from mobileraker.data.dtos.moonraker.webcam_data import WebcamData
 
@@ -93,13 +83,6 @@ class WebcamSnapshotClient:
         try:
             res = requests.get(self.uri, timeout=5)
             res.raise_for_status()
-
-            if not PIL_AVAILABLE:
-                if self.rotation or self.flip_horizontal or self.flip_vertical:
-                    self.logger.warning(
-                        "Pillow is not installed, snapshot transformations (rotation/flip) are skipped")
-                self.logger.info("Snapshot captured successfully (unprocessed, Pillow not available)")
-                return res.content
 
             image = Image.open(BytesIO(res.content)).convert("RGB")
             

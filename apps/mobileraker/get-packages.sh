@@ -1,33 +1,33 @@
 #!/bin/sh
 
-# All dependencies are pure Python (Pillow is optional and left out, the
-# companion then forwards webcam snapshots as they are), so they can be
-# fetched on any machine with Python 3.11, the version Rinkhals ships.
-#
 # From a Windows machine:
 #   <cd to this git repo root>
-#   docker run --rm -it -v .\apps:/apps ghcr.io/rinkhals-community/rinkhals/build /apps/mobileraker/get-packages.sh
+#   docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+#   docker run --platform=linux/arm/v7 --rm -it -v .\build\cache\pip:/root/.cache/pip -v .\build:/build -v .\apps:/apps ghcr.io/rinkhals-community/armv7-uclibc /apps/mobileraker/get-packages.sh
 
-set -e
 
-MOBILERAKER_DIRECTORY=${MOBILERAKER_DIRECTORY:-/apps/mobileraker}
-PYTHON=${PYTHON:-python3.11}
-
-cd $MOBILERAKER_DIRECTORY
+cd /apps/mobileraker
 
 echo "Removing old packages..."
 rm -rf lib
 
-echo "Installing Mobileraker companion requirements..."
-grep -v -i '^pillow' mobileraker/scripts/mobileraker-requirements.txt > /tmp/mobileraker-requirements.txt
+echo "Creating temporary venv..."
+python -m venv .
+. bin/activate
 
-# Build from source where a package has optional C speedups, they are removed
-# below so that the pure Python fallbacks are used on the printer
-$PYTHON -m pip install --no-compile --no-binary websockets,charset-normalizer \
-    --target lib/python3.11/site-packages -r /tmp/mobileraker-requirements.txt
+echo "Installing Mobileraker companion requirements..."
+# Pillow 13 fails to link on this uclibc image ("cannot find -lm"), stay on 11.x
+python -m pip install -r mobileraker/scripts/mobileraker-requirements.txt "pillow<12"
 
 echo "Cleaning up..."
-find lib -name '*.so' -type f -delete
-find lib -name '__pycache__' -type d -prune -exec rm -rf {} +
-find lib -name '*.pyc' -type f -delete
-rm -rf lib/python3.11/site-packages/bin
+rm -rf bin
+rm -rf include
+rm -rf lib/python3.*/site-packages/_distutils_hack
+rm -rf lib/python3.*/site-packages/pip
+rm -rf lib/python3.*/site-packages/pip*
+rm -rf lib/python3.*/site-packages/pkg_resources
+rm -rf lib/python3.*/site-packages/setuptools
+rm -rf lib/python3.*/site-packages/setuptools*
+rm -f lib/python3.*/site-packages/distutils-precedence.pth
+rm -f pyvenv.cfg
+find lib/python3.* -name '*.pyc' -type f | xargs rm

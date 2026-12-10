@@ -25,18 +25,7 @@ def get_software_version():
         else:
             logging.debug(f"Error getting git version: {err}")
     except OSError:
-        logging.debug("Error runing git describe, git is probably not installed")
-
-    # Fallback for installations without git metadata (e.g. packaged builds):
-    # a plain VERSION file in the repository root.
-    version_file = os.path.join(os.path.dirname(__file__), '..', '..', 'VERSION')
-    try:
-        with open(version_file, 'r') as f:
-            version = f.read().strip()
-            if version:
-                return version
-    except OSError:
-        pass
+        logging.exception("Error runing git describe")
     return "?"
 
 

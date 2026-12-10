@@ -10,8 +10,7 @@ mkdir -p /work
 cd /work
 
 
-MOBILERAKER_VERSION=e7b58e5db1a2db29e6ccbba6e943c333d881d702
-MOBILERAKER_REPO=JulianStremel/mobileraker_companion
+MOBILERAKER_VERSION=80020960ed11e7e6d394cee4fe1ba4a5c89f5c12
 MOBILERAKER_DIRECTORY=${MOBILERAKER_DIRECTORY:-/apps/mobileraker}
 
 
@@ -19,7 +18,7 @@ MOBILERAKER_DIRECTORY=${MOBILERAKER_DIRECTORY:-/apps/mobileraker}
 echo "Downloading Mobileraker companion..."
 
 rm -rf mobileraker mobileraker.zip
-wget -O mobileraker.zip https://github.com/${MOBILERAKER_REPO}/archive/${MOBILERAKER_VERSION}.zip
+wget -O mobileraker.zip https://github.com/Clon1998/mobileraker_companion/archive/${MOBILERAKER_VERSION}.zip
 unzip -q -d mobileraker mobileraker.zip
 
 mkdir -p $MOBILERAKER_DIRECTORY/mobileraker
@@ -28,7 +27,4 @@ cp -pr /work/mobileraker/*/* $MOBILERAKER_DIRECTORY/mobileraker
 
 # Only keep what is needed on the printer
 cd $MOBILERAKER_DIRECTORY/mobileraker
-rm -rf assets docs installer scripts/install.sh scripts/remove-mobileraker-companion.sh scripts/fix-log-location.sh tests conftest.py Dockerfile
-
-# No git metadata on the printer, the companion reads its version from this file
-echo "$(echo $MOBILERAKER_VERSION | cut -c1-8)" > VERSION
+rm -rf assets docs installer tests conftest.py Dockerfile
