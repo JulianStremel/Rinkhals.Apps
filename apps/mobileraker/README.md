@@ -9,7 +9,8 @@ Push notifications for [Mobileraker](https://github.com/Clon1998/mobileraker) th
   Restart the app after changing it
 - Logs are written to `/useremain/rinkhals/logs/app-mobileraker.log`
 - There is no git on the printer: `get-mobileraker.sh` records what `git describe` says in
-  `mobileraker.version`, and `tools/git` hands it to the companion, which reports its version that way
+  `mobileraker.version`, and `tools/git` hands it to the companion, which reports its version that way.
+  `tools/git` is only in the PATH of the companion, and defers to a real git whenever there is one
 
 ## To download the companion
 

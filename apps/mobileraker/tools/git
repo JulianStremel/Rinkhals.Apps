@@ -1,16 +1,42 @@
 #!/bin/sh
-# Stand-in for git, as there is none on the printer. The Mobileraker companion
-# only calls "git describe" to report its version: answer with the version that
-# get-mobileraker.sh recorded. Everything else fails, like a missing git would.
+# Stand-in for git for the Mobileraker companion, which only calls
+# "git describe" to report its version. If a real git is installed, it is
+# used for everything. Only if there is none, or if "git describe" fails
+# (the app is shipped without git metadata), the version recorded by
+# get-mobileraker.sh is returned.
 
-VERSION_FILE=$(dirname "$(realpath "$0")")/../mobileraker.version
+TOOLS_DIR=$(dirname "$(realpath "$0")")
+VERSION_FILE=$TOOLS_DIR/../mobileraker.version
 
-for ARG in "$@"; do
-    if [ "$ARG" = "describe" ] && [ -f "$VERSION_FILE" ]; then
-        cat "$VERSION_FILE"
-        exit 0
+# Look for a real git in PATH, skipping this stand-in
+REAL_GIT=
+IFS=:
+for DIR in $PATH; do
+    [ -n "$DIR" ] || continue
+    [ "$(realpath "$DIR" 2> /dev/null)" = "$TOOLS_DIR" ] && continue
+    if [ -x "$DIR/git" ]; then
+        REAL_GIT=$DIR/git
+        break
     fi
 done
+unset IFS
 
-echo "git is not available on this system" >&2
-exit 1
+IS_DESCRIBE=0
+for ARG in "$@"; do
+    [ "$ARG" = "describe" ] && IS_DESCRIBE=1
+done
+
+if [ -n "$REAL_GIT" ]; then
+    if [ $IS_DESCRIBE = 0 ] || [ ! -f "$VERSION_FILE" ]; then
+        exec "$REAL_GIT" "$@"
+    fi
+    "$REAL_GIT" "$@" 2> /dev/null && exit 0
+fi
+
+if [ $IS_DESCRIBE = 1 ] && [ -f "$VERSION_FILE" ]; then
+    cat "$VERSION_FILE"
+    exit 0
+fi
+
+echo "git: not found" >&2
+exit 127
